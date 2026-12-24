@@ -1,0 +1,177 @@
+
+<HTML>
+<head>
+   <title>WI301013</title>
+   <!-- base target="_top"-->
+<link rel=stylesheet type="text/css"
+   href="../course.css"
+   title="Jason's classes style file">
+
+
+<style type="text/css">
+
+.textstyle{
+font: bold 12px Verdana;
+line-height: 1.5;
+}
+
+.formstyle{
+background-color: #E1E1E1;
+}
+
+</style>
+
+
+<script type="text/javascript">
+
+// Anti-Spam Email Displayer- By JavaScriptKit.com
+// Visit JavaScript Kit (http://javascriptkit.com) for this script and more.
+// This notice must stay intact for use
+
+var contacts=new Array()
+//Specify text and corresponding email address.
+//Use [apen] and [punt] in place of "@" and "." for anti spam purpose:
+contacts[0]=["Jason Frank", "jason[apen]cwi[punt]nl"]
+
+//Specify caption text to display within SELECT menu. Only applicable if you're using the form option:
+var dropmenucaption="CONTACT US FORM "
+
+function displaycontact(emailarray, cssclass, displaymethod, extrainfo){
+if (displaymethod=="text"){
+document.write('<span class="' + cssclass + '">\n')
+if (typeof emailarray[0]=="object"){ //if array passed consists of multiple elements
+for (i=0; i<emailarray.length; i++){
+var seperator=(i<emailarray.length-1)? extrainfo : ""
+document.write('<a href="mailto:' + modifyemail(emailarray[i][1])+ '">'+ emailarray[i][0] + '</a>' + seperator)
+}
+}
+else //else if it is a single array element
+document.write('<a href="mailto:' + modifyemail(emailarray[1])+ '">'+ emailarray[0] + '</a>')
+document.write('</span>')
+}
+else if (displaymethod=="form"){
+document.write('<form>\n')
+document.write('<select size="' + extrainfo + '" onChange="jumptooption(this)" class="' + cssclass + '">\n')
+document.write('<option value="caption">' + dropmenucaption + '</option>\n')
+for (i=0; i<emailarray.length; i++)
+document.write('<option value="mailto:' + modifyemail(emailarray[i][1]) +'">' + emailarray[i][0] + '&nbsp;</option>\n')
+document.write('</select></form>\n')
+}
+}
+
+function modifyemail(emailitem){
+var modified=emailitem.replace(/\[apen]/gi, "@")
+modified=modified.replace(/\[punt]/gi, ".")
+return modified
+}
+
+function jumptooption(themenu){
+if (themenu.options[themenu.selectedIndex].value !="caption")
+location=themenu.options[themenu.selectedIndex].value
+}
+
+//USAGE INSTRUCTION. displaycontact(1st paramter, "2nd paramter", "3rd paramter", "4th paramter")
+//1st parameter: Input the name of the array containing the list of email addresses. To display one single email, input the corresponding array element. 
+//2nd parameter: Input the CSS Classname that is to be applied. Enter arbitrary name for none.
+//3rd parameter: Input either "form" or "text." Former will display email in drop down menu. Later in plain text. Only "text" mode supports displaying of single email address!
+//4th parameter: If in "form" mode, enter an integer to control the height of the <SELECT> tag. If "text" mode, enter any string to act as a divider between each email text. For example "|", "<br>" etc.
+
+//SAMPLE USAGES (uncomment below to see)
+//displaycontact(contacts, "textstyle", "text", " | ")
+//displaycontact(contacts, "formstyle", "form", "1")
+//displaycontact(contacts[2], "textstyle", "text", "")
+
+</script>
+</head>
+<body>
+
+<h3>WI305106 - Numerieke Wiskunde 2/Numerical Analysis 2</a>
+</h3>
+
+<h4>Numerical Modelling of Dynamical Systems</h4>
+
+<p><b>Goal:</b>
+To introduce the theory and application of numerical methods 
+for initial value problems in ordinary and stochastic differential equations.
+</p>
+
+<p><b>Meets:</b></br>
+Weeks 36 - 49, <em>except week 43</em><br>
+(Sep. 2 - Dec. 4, 2008 <em>except 21, 23 Oct.</em>)<br>
+Tuesday 15:00-17:00, REC-P.015/A<br>
+Thursday 9:00-11.00, REC-P.015/B<br>
+</p>
+
+<p><b>Summary:</b></br>
+This course provides a thorough introduction to the numerical treatment  
+of continuous dynamical systems, both deterministic and stochastic. We make 
+the acquaintence of three classes of methods: Runge-Kutta, multistep, and 
+vector-field splitting methods; and analyze their approximation properties 
+and convergence. For integrations on intervals, we discuss important 
+aspects of asymptototic behavior, such as linear stability of equilibria 
+and preservation of invariant sets.   As a unique aspect, we give special 
+attention to the parallels between our subject and the theories of 
+continuous and discrete dynamical systems. Such methods enjoy wide-spread 
+use in applications such as mathematical physics, biology and finance, from 
+which we draw examples.
+</p>
+
+<p>
+<img width=300 height=300 align=right src="refsol.jpg">
+Follow <a href="../../Research/L86/">this link</a> for an illustrative example of the different dynamical properties of numerical methods.
+</p>
+
+<p><b>Topics:</b><br>
+The course will cover the following topics:
+<ul>
+<li> Continuous and discrete dynamical systems
+<li> Numerical approximation of <em>ordinary</em> and <em>stochastic</em> differential equations
+<li> Runge-Kutta, multistep, and splitting methods
+<li> Equilibria and concepts of stability
+<li> Integration on manifolds
+</ul>
+</p>
+
+<p><b>Lecturer:</b><br> 
+Jason Frank<br>                                                                                 
+Centrum Wiskunde &amp; Informatica (CWI) <br>                                                       
+Kruislaan 413, Room M259<br>                                                                         
+tel: +31 20 5924096 <br>                                                                                     
+e-mail:<script type="text/javascript">displaycontact(contacts[0], "textstyle", "text", "")</script><br>      
+www: <a href="../../">homepage</a>                                         
+</p>      
+
+<p><b><a href="Final.pdf">Final Exam (4 Dec. 2008)</a></b></p>
+
+<p><b>Lecture Notes</b><br>
+The lecture notes appear here and are updated upon occasion.  
+
+<p>
+<ul>
+<li> <a href="ch1.pdf">Chapter 1.  Modelling</a> (updated 5 Nov 2008)
+<li> <a href="ch2.pdf">Chapter 2.  Simulation</a> (updated 5 Nov 2008)
+<li> Chapter 3.  Solutions (updated 5 Nov 2008)
+<li> <a href="ch4.pdf">Chapter 4.  The Matrix Exponential</a> (updated 5 Nov 2008)
+<li> <a href="ch5.pdf">Chapter 5.  Flow Maps and Dynamical Systems</a> (updated 5 Nov 2008)
+<li> <a href="ch6.pdf">Chapter 6.  Convergence of One-Step Methods</a> (updated 5 Nov 2008)
+<li> <a href="ch7.pdf">Chapter 7.  Collocation Methods</a> (updated 5 Nov 2008)
+<li> <a href="ch8.pdf">Chapter 8.  Runge-Kutta Methods</a> (updated 5 Nov 2008)
+<li> <a href="ch9.pdf">Chapter 9.  Equilibrium Points</a> (updated 5 Nov 2008)
+<li> <a href="ch10.pdf">Chapter 10.  Stability</a> (updated 8 Dec 2008)
+<li> <a href="ch11.pdf">Chapter 11.  Interlude: Linear Multistep Methods</a> (updated 5 Nov 2008)
+<li> <a href="ch12.pdf">Chapter 12.  Reversibility and Composition Methods</a> (updated 5 Nov 2008)
+<li> <a href="ch13.pdf">Chapter 13.  Splitting Methods</a> (updated 5 Nov 2008)
+<li> <a href="ch14.pdf">Chapter 14.  First Integrals</a> (updated 5 Nov 2008)
+<li> <a href="ch15.pdf">Chapter 15.  Constrained Dynamics</a> (updated 5 Nov 2008)
+<li> <a href="ch16.pdf">Chapter 16.  Symplectic Flows and Maps and Volume Preserving Methods</a> (updated 18 Nov 2008)
+<li> <a href="ch17.pdf">Chapter 17.  Backward Error Analysis</a> (updated 25 Nov 2008)
+<li> <a href="app.pdf">Appendix.  Implementational Issues</a> (updated 26 Sep 2008)
+</ul>
+      
+<p>
+Sample Matlab programs:
+<a href="./mfiles/">(Directory listing)</a>
+</p>
+
+<hr>
+</HTML>

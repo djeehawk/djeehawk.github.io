@@ -1,0 +1,248 @@
+
+
+<HTML>
+<head>
+   <title>WI305016</title>
+   <!-- base target="_top"-->
+<link rel=stylesheet type="text/css"
+   href="../course.css"
+   title="Jason's classes style file">
+
+
+<style type="text/css">
+
+.textstyle{
+font: bold 12px Verdana;
+line-height: 1.5;
+}
+
+.formstyle{
+background-color: #E1E1E1;
+}
+
+</style>
+
+
+<script type="text/javascript">
+
+// Anti-Spam Email Displayer- By JavaScriptKit.com
+// Visit JavaScript Kit (http://javascriptkit.com) for this script and more.
+// This notice must stay intact for use
+
+var contacts=new Array()
+//Specify text and corresponding email address.
+//Use [apen] and [punt] in place of "@" and "." for anti spam purpose:
+contacts[0]=["Jason Frank", "jason[apen]cwi[punt]nl"]
+
+//Specify caption text to display within SELECT menu. Only applicable if you're using the form option:
+var dropmenucaption="CONTACT US FORM "
+
+function displaycontact(emailarray, cssclass, displaymethod, extrainfo){
+if (displaymethod=="text"){
+document.write('<span class="' + cssclass + '">\n')
+if (typeof emailarray[0]=="object"){ //if array passed consists of multiple elements
+for (i=0; i<emailarray.length; i++){
+var seperator=(i<emailarray.length-1)? extrainfo : ""
+document.write('<a href="mailto:' + modifyemail(emailarray[i][1])+ '">'+ emailarray[i][0] + '</a>' + seperator)
+}
+}
+else //else if it is a single array element
+document.write('<a href="mailto:' + modifyemail(emailarray[1])+ '">'+ emailarray[0] + '</a>')
+document.write('</span>')
+}
+else if (displaymethod=="form"){
+document.write('<form>\n')
+document.write('<select size="' + extrainfo + '" onChange="jumptooption(this)" class="' + cssclass + '">\n')
+document.write('<option value="caption">' + dropmenucaption + '</option>\n')
+for (i=0; i<emailarray.length; i++)
+document.write('<option value="mailto:' + modifyemail(emailarray[i][1]) +'">' + emailarray[i][0] + '&nbsp;</option>\n')
+document.write('</select></form>\n')
+}
+}
+
+function modifyemail(emailitem){
+var modified=emailitem.replace(/\[apen]/gi, "@")
+modified=modified.replace(/\[punt]/gi, ".")
+return modified
+}
+
+function jumptooption(themenu){
+if (themenu.options[themenu.selectedIndex].value !="caption")
+location=themenu.options[themenu.selectedIndex].value
+}
+
+//USAGE INSTRUCTION. displaycontact(1st paramter, "2nd paramter", "3rd paramter", "4th paramter")
+//1st parameter: Input the name of the array containing the list of email addresses. To display one single email, input the corresponding array element. 
+//2nd parameter: Input the CSS Classname that is to be applied. Enter arbitrary name for none.
+//3rd parameter: Input either "form" or "text." Former will display email in drop down menu. Later in plain text. Only "text" mode supports displaying of single email address!
+//4th parameter: If in "form" mode, enter an integer to control the height of the <SELECT> tag. If "text" mode, enter any string to act as a divider between each email text. For example "|", "<br>" etc.
+
+//SAMPLE USAGES (uncomment below to see)
+//displaycontact(contacts, "textstyle", "text", " | ")
+//displaycontact(contacts, "formstyle", "form", "1")
+//displaycontact(contacts[2], "textstyle", "text", "")
+
+</script>
+</head>
+<body>
+
+<h3>Modelbouw/Mathematical Modelling (Fall 2012, UvA)</a>
+</h3>
+
+<h4>Introduction to Applied Mathematics and Modelling (<a href="./">course page</a>)</h4>
+
+<p><b>Goal:</b>
+To understand the process of mathematical modelling of practical problems from various application fields (molecular dynamics, astrophysics, chemistry, biology, fluid and solid mechanics)
+</p>
+
+<p><b>Lecturer:</b><br> 
+Jason Frank<br>                                                                                 
+Centrum Wiskunde &amp; Informatica (CWI) <br>                                                       
+Science Park 123, Room L116<br>                                                                         
+tel: +31 20 5924096 <br>                                                                                     
+e-mail:<script type="text/javascript">displaycontact(contacts[0], "textstyle", "text", "")</script><br>      
+www: <a href="../../">homepage</a>                                         
+</p>      
+
+<p><b>Book:</b> <em>Introduction to the Foundations of Applied Mathematics</em>,
+by Mark. H. Holmes (Springer 2009).  <a href="http://eaton.math.rpi.edu/faculty/Holmes/Books/FOAM/index.foam.html">Book website.</a>
+</p>
+
+<p><b>Meets (2012):</b></br>
+Weeks 36 - 49, <em>except week 43</em><br>
+(Sep. 3 - Dec. 7, 2012 <em>except 22, 23 Oct.</em>)<br>
+Lectures: Tuesdays 13:00-15:00, Science Park 904, G0.05 (t/m week 42), G2.02 (thereafter)<br>
+Practical sessions: Wednesday 9:00-11.00, Science Park 904, A1.04 (t/m week 42), G5.29 (thereafter)<br>
+</p>
+
+<p><b>Summary:</b>
+The course is an introduction to applied analysis and modelling.  A number of mathematical methods that are essential for this subject will be introduced (scale invariance, variational methods, asymptotics).  Attention will be given to the principles of modelling in the form of differential equations, for a number of phenomena: such as classical mechanics, reaction equations, diffusion, fluid flows.  The analysis of the contructed models will also be covered.  With this knowledge, some more specific processes can be studied, such as population dynamics under climate change.
+</p>
+
+
+<p><b>Methodology:</b> lectures and problem sessions</p>
+
+<p><b>Assessment:</b>
+You will be evaluated on the basis of 3-4 projects, each requiring some analysis, possibly a bit of programming, and a short report.</p>
+      
+
+<p><b>PROGRAM</b><br>
+
+<p><b>Week 36 (4 Sep)</b>
+<ul>
+<li>Introduction
+<li>Apples and oranges (dimensional analysis) (Ch. 1) <a href="L1.pdf">[slides]</a>
+<li><em>Werkcollege</em>: Exercises 1.2, 1.18
+</ul>
+</p>
+
+<p><b>Week 37 (11 Sep)</b>
+<ul>
+<li> (no class)
+</ul>
+</p>
+
+<p><b>Week 38 (18 Sep)</b>
+<ul>
+<li>Evolution of species (reaction kinetics) (Ch. 3) <a href="L2.pdf">[slides]</a>
+<li><em>Werkcollege</em>: Exercises 3.14a, 3.8b-h.  Selected answers: 
+<a href="Werkcollege2a.jpg">pg1,</a>
+<a href="Werkcollege2b.jpg">pg2,</a>
+<a href="Werkcollege2c.jpg">pg3</a>
+<li>See also this article on <a href="http://mysite.science.uottawa.ca/rsmith43/Zombies.pdf">Zombie modelling!</a>
+</ul>
+</p>
+
+<p><b>Week 39 (25 Sep)</b>
+<ul>
+<li>The big picture (Regular perturbations) (Ch. 2) <a href="L3.pdf">[slides]</a>
+<li><em>Werkcollege</em>: Exercises 2.3, 2.6, 2.13, 2.15
+</ul>
+</p>
+
+<p><b>Week 40 (2 Oct)</b>
+<ul>
+<li>The devil is in the details (Singular perturbations) (Ch. 2) <a href="L4.pdf">[slides]</a>
+<li><em>Werkcollege</em>: Exercises 2.21, 2.26
+</ul>
+</p>
+<p>
+<font color="red"><em><a href="P1.pdf">Project 1 (file update 17 okt.)</a>, due: 29 Oct. 9.00</em> </font>
+</p>
+
+<p><b>Week 41 (9 Oct)</b>
+<ul>
+<li>Hurtling through space (Classical mechanics I) <a href="L5.pdf">[slides]</a>
+<li><a href="mechanics.pdf">Lecture notes on mechanics</a>
+<li><em>Werkcollege</em>: <a href="wc5.png">(from the blackboard)</a>
+</ul>
+</p>
+
+<p><b>Week 42 (16 Oct)</b>
+<ul>
+<li>The best of all possible worlds (Classical mechanics II)
+</ul>
+</p>
+
+<p><b>Week 43 (23 Oct)</b>
+<ul>
+<li>Autumn break, no classes.
+</ul>
+</p>
+
+<p><b>Week 44 (30 Oct)</b>
+<ul>
+<li>Wave equations 
+<li><em>Werkcollege</em>: <a href="wc6.png">(from the blackboard)</a>
+</ul>
+</p>
+
+<p><b>Week 45 (6 Nov)</b>
+<ul>
+<li>Diffusion processes  (Ch. 4)
+<li><em>Werkcollege</em>: 4.12, 4.14, 4.17, 4.16
+</ul>
+</p>
+
+<font color="red"><em>Project 2, due: 10 Dec. 9.00:</em></font>
+<a href="P2.pdf">Description</a>,
+<a href="P2_supp.pdf">(Supplementary notes)</a>
+
+<p><b>Week 46 (13 Nov)</b>
+<ul>
+<li>Continuity equations
+<li>Traffic flow (Ch. 5)
+<li><em>Werkcollege</em>: 5.8b, 5.13 
+</ul>
+</p>
+
+<p><b>Week 47 (20 Nov)</b>
+<ul>
+<li>Continuum mechanics (Ch. 6)
+<li><em>Werkcollege</em>: 6.2, 6.5(c), 6.10
+</ul>
+</p>
+
+<p><b>Week 46 (27 Nov)</b>
+<ul>
+<li>Fluids I (Ch. 8)
+<li><em>Werkcollege</em>: 8.3, 8.9
+</ul>
+</p>
+
+<p><b>Week 47 (4 Dec)</b>
+<ul>
+<li>Fluids II (Ch. 9)
+</ul>
+</p>
+    
+<font color="red"><em><a href="P3.pdf">Project 3</a>, due: 14 Jan. 9.00</em> </font>
+
+<p>
+Supplementary reading:
+<ul>
+<li><a href="https://doi.org/10.1137/100794274">"Lin & Segel's Standing Gradient Problem Revisited"</a> by S.B.G. O'Brien.
+<li><a href="http://mysite.science.uottawa.ca/rsmith43/Zombies.pdf">When Zombies Attack!</a> by Munz, Hudea, Imad and Smith? 
+</ul>
+<hr>
+</HTML>

@@ -1,0 +1,192 @@
+
+<HTML>
+<head>
+   <title>WI301013</title>
+   <base target="_top">
+<link rel=stylesheet type="text/css"
+   href="../course.css"
+   title="Jason's homepage style file">
+
+
+<style type="text/css">
+
+.textstyle{
+font: bold 12px Verdana;
+line-height: 1.5;
+}
+
+.formstyle{
+background-color: #E1E1E1;
+}
+
+</style>
+
+
+<script type="text/javascript">
+
+// Anti-Spam Email Displayer- By JavaScriptKit.com
+// Visit JavaScript Kit (http://javascriptkit.com) for this script and more.
+// This notice must stay intact for use
+
+var contacts=new Array()
+//Specify text and corresponding email address.
+//Use [apen] and [punt] in place of "@" and "." for anti spam purpose:
+contacts[0]=["Jason Frank", "jason[apen]cwi[punt]nl"]
+
+//Specify caption text to display within SELECT menu. Only applicable if you're using the form option:
+var dropmenucaption="CONTACT US FORM "
+
+function displaycontact(emailarray, cssclass, displaymethod, extrainfo){
+if (displaymethod=="text"){
+document.write('<span class="' + cssclass + '">\n')
+if (typeof emailarray[0]=="object"){ //if array passed consists of multiple elements
+for (i=0; i<emailarray.length; i++){
+var seperator=(i<emailarray.length-1)? extrainfo : ""
+document.write('<a href="mailto:' + modifyemail(emailarray[i][1])+ '">'+ emailarray[i][0] + '</a>' + seperator)
+}
+}
+else //else if it is a single array element
+document.write('<a href="mailto:' + modifyemail(emailarray[1])+ '">'+ emailarray[0] + '</a>')
+document.write('</span>')
+}
+else if (displaymethod=="form"){
+document.write('<form>\n')
+document.write('<select size="' + extrainfo + '" onChange="jumptooption(this)" class="' + cssclass + '">\n')
+document.write('<option value="caption">' + dropmenucaption + '</option>\n')
+for (i=0; i<emailarray.length; i++)
+document.write('<option value="mailto:' + modifyemail(emailarray[i][1]) +'">' + emailarray[i][0] + '&nbsp;</option>\n')
+document.write('</select></form>\n')
+}
+}
+
+function modifyemail(emailitem){
+var modified=emailitem.replace(/\[apen]/gi, "@")
+modified=modified.replace(/\[punt]/gi, ".")
+return modified
+}
+
+function jumptooption(themenu){
+if (themenu.options[themenu.selectedIndex].value !="caption")
+location=themenu.options[themenu.selectedIndex].value
+}
+
+//USAGE INSTRUCTION. displaycontact(1st paramter, "2nd paramter", "3rd paramter", "4th paramter")
+//1st parameter: Input the name of the array containing the list of email addresses. To display one single email, input the corresponding array element. 
+//2nd parameter: Input the CSS Classname that is to be applied. Enter arbitrary name for none.
+//3rd parameter: Input either "form" or "text." Former will display email in drop down menu. Later in plain text. Only "text" mode supports displaying of single email address!
+//4th parameter: If in "form" mode, enter an integer to control the height of the <SELECT> tag. If "text" mode, enter any string to act as a divider between each email text. For example "|", "<br>" etc.
+
+//SAMPLE USAGES (uncomment below to see)
+//displaycontact(contacts, "textstyle", "text", " | ")
+//displaycontact(contacts, "formstyle", "form", "1")
+//displaycontact(contacts[2], "textstyle", "text", "")
+
+</script>
+</head>
+<body>
+
+<h3>Numerical Dynamics: PDEs</h3>
+
+<p><b>Objectives</b><br>  
+To introduce advanced discretization techniques for hyperbolic and
+variational/Hamiltonian partial differential equations.  
+This course surveys a broad selection
+of numerical methods for such problems, adresses stability theory of finite
+difference methods, dispersion analysis, backward error analysis, discrete
+numerical operator theory and discrete differential forms.
+</p> 
+
+<p><b>Period</b><br>
+Semester 2</p>
+
+<p><b>Lecturer: </b><br>
+Dr. Jason Frank<br> 
+<br>
+(Thursdays) KdV Institute, University of Amsterdam<br>
+Plantage Muidergracht 24, Room 2.31 <br>                                                       
+tel: +31 20 5255374 <br>                                                                                     
+<br>                                                                              
+(Rest of the week) 
+Center for Mathematics and Computer Science (CWI) <br>                                                       
+Kruislaan 413, Room M259 <br>                                                                         
+tel: +31 20 5924096 <br>       
+<br>                                                                              
+e-mail:<script type="text/javascript">displaycontact(contacts[0], "textstyle", "text", "")</script><br>      
+www: <a href="../../">homepage</a>                                         
+</p>      
+
+<p><b>Contents</b><br>  
+Preservation of mathematical structure under
+discretization will play a central role in the discussion.  We consider
+hyperbolic wave equations in conservation law form and dispersive wave
+equations with variational or Hamiltonian structure, for which conservation laws
+can be derived from the equations of motion.  Modern numerical discretization
+techniques attempt to mimic the conservation laws in the discrete approximation,
+to enhance stability and ensure that the simulated solution is qualitatively
+correct. </p>
+
+<p>We begin with a discussion of conservation laws and their discrete analogs,
+and how these yield global conservation under appropriate (numerical) boundary
+conditions.  This theory is directly applied to hyperbolic wave equations, for
+which application of finite volume methods automatically leads to the discrete
+conservation laws.  In the presence of shock waves and discontinuities, this
+approach must be supplemented with Riemann solvers and monotonicity-preserving
+time integrators to ensure the conservation of monotonicity of the solution (and
+prevent spurious numerical oscillations). </p>
+
+<p>For dispersive wave equations, the relevant conservation laws are often not
+readily evident from the equations of motion, but instead are derived from some
+underlying structure.  Care must be taken to ensure that analogous manipulations
+can be carried out on the discrete system. For example, discretizations starting
+from a Hamiltonian structure or utilizing a discrete variational principle. 
+Modified equation analysis is important for understanding the qualitative
+behavior of numerical methods. </p>
+
+<p>Adaptivity, implementation of numerical boundary conditions, and conservative
+time integration are additional aspects which must be dealt with. </p>
+
+<p>Specific topics we will cover are:  finite volume discretization of
+conservation laws, Riemann solvers, monotonicity-preserving discretizations,
+(pseudo-)spectral methods, symplectic and symmetric time integrators,
+energy-conserving finite difference methods, discrete variational principles,
+discrete Poisson brackets, numerical dispersion, backward error analysis,
+stability and boundary conditions, nonuniform meshes and mimetic
+discretizations/discrete differential forms. </p>
+
+<p><b>Prerequisites</b><br> 
+Calculus and an understanding of differential equations are necessary. <br>
+Helpful are: multivariable calculus, linear algebra, ordinary and partial
+differential equations, numerical analysis, familiarity with Matlab.  Please
+contact the instructor if you are in doubt.  Students from physics and related
+fields are encouraged to participate.
+
+<p><b>Registration</b><br> 
+Via <a href="http://studieweb.student.uva.nl">http://studieweb.student.uva.nl</a>. 
+or via the
+Education Office, phone: 525 7100, e-mail: 
+<a href="mailto:ondwns@science.uva.nl">ondwns@science.uva.nl</a></p>
+
+<p><b>Format</b><br> 
+Lectures and instruction.</p>
+
+<p><b>Class time (2008)</b><br> 
+Thursdays, 10.00-13.00, Room I1.02 (except May 29:  A5.06) <br>
+February 7 - May 29, 2008</p>
+
+<p><b>Study materials</b><br> 
+Lecture notes.</p>
+
+<p><b>Assessment</b><br> 
+Based on homework exercises and more involved projects.</p>
+
+
+<hr>
+   <SMALL>
+   <EM>
+   <A HREF="http://www.cwi.nl/cwi/disclaimer.html" >
+     CWI DISCLAIMER</A>
+   </EM>
+   </SMALL>
+<p>
+  
+</HTML>
