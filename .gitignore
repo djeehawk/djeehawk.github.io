@@ -1,0 +1,3 @@
+# Only the finished site is published; the build files stay on this computer
+source/
+.DS_Store
